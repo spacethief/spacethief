@@ -12,6 +12,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/favicon.ico");
   eleventyConfig.addPassthroughCopy("src/site-featured.jpg");
 
+  // Sets a global JavaScript Date object available to all templates
+  eleventyConfig.addGlobalData("sitePublished", () => new Date());
+
   // Liquid
   eleventyConfig.setLiquidOptions({
     dynamicPartials: false,  // allows unquoted filenames
